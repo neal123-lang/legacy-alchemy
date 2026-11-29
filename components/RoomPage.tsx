@@ -36,7 +36,7 @@ export function RoomPage({
       <section className="relative px-7 pb-24 pt-28 sm:px-12 sm:pb-32 sm:pt-36 lg:px-[12%] lg:pb-40 lg:pt-40">
 
         {/* Decorative background number */}
-        <span className="pointer-events-none absolute right-[-20px] top-20 select-none font-serif text-[240px] leading-none text-[#a58b60]/[0.045] sm:right-10 sm:text-[340px] lg:right-[8%] lg:top-16 lg:text-[440px]">
+        <span className="pointer-events-none absolute right-[-20px] top-20 select-none serif text-[240px] leading-none text-[#a58b60]/[0.045] sm:right-10 sm:text-[340px] lg:right-[8%] lg:top-16 lg:text-[440px]">
           01
         </span>
 
@@ -61,9 +61,9 @@ export function RoomPage({
           </div>
 
           {/* Main title */}
-          <h1 className="relative mt-10 max-w-[1100px] font-serif text-[clamp(4.5rem,11vw,11rem)] font-normal leading-[0.83] tracking-[-0.055em] text-[#292820]">
+          <h1 className="relative mt-10 max-w-[1100px] serif text-[clamp(4.5rem,11vw,11rem)] font-normal leading-[0.83] tracking-[-0.055em] text-[#292820]">
             {title}
-            <span className="ml-2 align-top font-serif text-2xl text-[#a58b60] sm:text-4xl">
+            <span className="ml-2 align-top serif text-2xl text-[#a58b60] sm:text-4xl">
               .
             </span>
           </h1>
@@ -71,7 +71,7 @@ export function RoomPage({
           {/* Decorative divider */}
           <div className="my-16 flex items-center gap-5 sm:my-20">
             <span className="h-px w-16 bg-[#a58b60]" />
-            <span className="font-serif text-xl text-[#a58b60]">✳</span>
+            <span className="serif text-xl text-[#a58b60]">✳</span>
             <span className="h-px flex-1 bg-[#b8aa94]/50" />
           </div>
 
@@ -86,7 +86,7 @@ export function RoomPage({
               </div>
 
               <div className="mt-10 hidden lg:block">
-                <span className="block font-serif text-5xl text-[#a58b60]/60">
+                <span className="block serif text-5xl text-[#a58b60]/60">
                   ❧
                 </span>
                 <span className="mt-5 block text-[8px] tracking-[0.25em] text-[#968b78]">
@@ -107,7 +107,7 @@ export function RoomPage({
                       key={i}
                       className={
                         isQuiet
-                          ? "font-serif text-2xl italic leading-relaxed text-[#9b815b] sm:text-3xl"
+                          ? "serif text-2xl italic leading-relaxed text-[#9b815b] sm:text-3xl"
                           : "text-[14px] font-light leading-[2.15] text-[#70695d] sm:text-[15px] sm:leading-[2.2]"
                       }
                     >
@@ -119,7 +119,7 @@ export function RoomPage({
 
               <div className="mt-16 flex items-center gap-5">
                 <span className="h-px w-12 bg-[#a58b60]" />
-                <span className="font-serif text-lg italic text-[#a58b60]">
+                <span className="serif text-lg italic text-[#a58b60]">
                   The journey is yours.
                 </span>
               </div>
@@ -164,7 +164,7 @@ export function RoomPage({
                   THE PILGRIMAGE · 01
                 </span>
 
-                <h2 className="max-w-[750px] font-serif text-4xl font-normal leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+                <h2 className="max-w-[750px] serif text-4xl font-normal leading-[1.05] text-white sm:text-6xl lg:text-7xl">
                   The beauty is in
                   <br />
                   the becoming.
@@ -203,7 +203,7 @@ export function RoomPage({
                   CONTINUE YOUR JOURNEY
                 </div>
 
-                <h2 className="max-w-[800px] font-serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-[90px]">
+                <h2 className="max-w-[800px] serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-[90px]">
                   There is more
                   <br />
                   <em className="text-[#b99b6c]">
@@ -232,7 +232,7 @@ export function RoomPage({
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-serif text-lg text-[#a58b60]">
+                    <span className="serif text-lg text-[#a58b60]">
                       0{i + 1}
                     </span>
 
@@ -242,7 +242,7 @@ export function RoomPage({
                   </div>
 
                   <div className="mt-9 flex items-end justify-between gap-4">
-                    <h3 className="max-w-[420px] font-serif text-3xl font-normal leading-tight text-[#eee7d9] transition-colors duration-300 group-hover:text-[#c5a777] sm:text-4xl">
+                    <h3 className="max-w-[420px] serif text-3xl font-normal leading-tight text-[#eee7d9] transition-colors duration-300 group-hover:text-[#c5a777] sm:text-4xl">
                       {link.label}
                     </h3>
 
@@ -262,7 +262,7 @@ export function RoomPage({
                   THE HOUSE OF LEGACY ALCHEMY™
                 </span>
 
-                <p className="mt-3 font-serif text-2xl italic text-[#b99b6c]">
+                <p className="mt-3 serif text-2xl italic text-[#b99b6c]">
                   Walk with intention.
                 </p>
               </div>

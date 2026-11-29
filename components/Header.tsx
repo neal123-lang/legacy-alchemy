@@ -30,11 +30,11 @@ export function Header() {
             onClick={() => setMenuOpen(false)}
             className="group relative z-[60] flex flex-col leading-none"
           >
-            <span className="font-serif text-[19px] tracking-[0.17em] text-[#eee7d9] transition-colors duration-300 group-hover:text-[#c4a777] sm:text-[22px]">
+            <span className="serif text-[19px] tracking-[0.17em] text-[#eee7d9] transition-colors duration-300 group-hover:text-[#c4a777] sm:text-[22px]">
               THE HOUSE OF
             </span>
 
-            <span className="mt-[6px] font-serif text-[15px] tracking-[0.24em] text-[#b69b6e] sm:text-[17px]">
+            <span className="mt-[6px] serif text-[15px] tracking-[0.24em] text-[#b69b6e] sm:text-[17px]">
               LEGACY ALCHEMY
               <sup className="ml-1 text-[8px]">™</sup>
             </span>
@@ -128,7 +128,7 @@ export function Header() {
         }`}
       >
         {/* Decorative background number */}
-        <span className="pointer-events-none absolute right-[-25px] top-1/2 -translate-y-1/2 font-serif text-[250px] leading-none text-white/[0.025]">
+        <span className="pointer-events-none absolute right-[-25px] top-1/2 -translate-y-1/2 serif text-[250px] leading-none text-white/[0.025]">
           H
         </span>
 
@@ -154,11 +154,11 @@ export function Header() {
                 }`}
               >
                 <div className="flex items-center gap-6">
-                  <span className="font-serif text-sm text-[#a58b60]">
+                  <span className="serif text-sm text-[#a58b60]">
                     0{index + 1}
                   </span>
 
-                  <span className="font-serif text-4xl font-normal tracking-tight sm:text-5xl">
+                  <span className="serif text-4xl font-normal tracking-tight sm:text-5xl">
                     {item.label}
                   </span>
                 </div>
@@ -175,7 +175,7 @@ export function Header() {
               A HOUSE OF MEANING & MEMORY
             </span>
 
-            <span className="font-serif text-xl italic text-[#c4a777]">
+            <span className="serif text-xl italic text-[#c4a777]">
               Come as you are. Leave with a story.
             </span>
           </div>

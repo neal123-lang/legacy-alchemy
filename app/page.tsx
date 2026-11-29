@@ -60,7 +60,7 @@ export default function Home() {
             THE HOUSE OF LEGACY ALCHEMY™
           </div>
 
-          <h1 className="max-w-[700px] font-serif text-[clamp(4rem,7.5vw,8rem)] font-normal leading-[0.88] tracking-[-0.055em] text-[#f0e9dc]">
+          <h1 className="max-w-[700px] serif text-[clamp(4rem,7.5vw,8rem)] font-normal leading-[0.88] tracking-[-0.055em] text-[#f0e9dc]">
             {lines("threshold")[0]}
           </h1>
 
@@ -147,11 +147,11 @@ export default function Home() {
             THE FIRE · WARMTH & BELONGING
           </span>
 
-          <span className="absolute right-10 top-12 font-serif text-[100px] leading-none text-[#a58b60]/20 lg:right-14 lg:top-20 lg:text-[130px]">
+          <span className="absolute right-10 top-12 serif text-[100px] leading-none text-[#a58b60]/20 lg:right-14 lg:top-20 lg:text-[130px]">
             02
           </span>
 
-          <h2 className="relative mt-14 font-serif text-6xl font-normal leading-[0.98] tracking-[-0.04em] sm:text-7xl xl:text-[82px]">
+          <h2 className="relative mt-14 serif text-6xl font-normal leading-[0.98] tracking-[-0.04em] sm:text-7xl xl:text-[82px]">
             {lines("fire")[1]}
             <br />
             <em className="font-normal text-[#a38a64]">
@@ -196,11 +196,11 @@ export default function Home() {
             THE WELL · DEPTH & ABUNDANCE
           </span>
 
-          <span className="absolute right-10 top-12 font-serif text-[100px] leading-none text-[#a58b60]/20 lg:right-14 lg:top-20 lg:text-[130px]">
+          <span className="absolute right-10 top-12 serif text-[100px] leading-none text-[#a58b60]/20 lg:right-14 lg:top-20 lg:text-[130px]">
             03
           </span>
 
-          <h2 className="relative mt-14 font-serif text-6xl font-normal leading-[0.98] tracking-[-0.04em] sm:text-7xl xl:text-[82px]">
+          <h2 className="relative mt-14 serif text-6xl font-normal leading-[0.98] tracking-[-0.04em] sm:text-7xl xl:text-[82px]">
             {lines("well")[1]}
             <br />
             <em className="font-normal text-[#a38a64]">
@@ -273,7 +273,7 @@ export default function Home() {
               THE HOUSE · A WORLD OF ITS OWN
             </span>
 
-            <h2 className="mt-8 font-serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] text-[#f0e8da] sm:text-8xl lg:text-[110px]">
+            <h2 className="mt-8 serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] text-[#f0e8da] sm:text-8xl lg:text-[110px]">
               A House of
               <br />
               Many Stories.
@@ -293,7 +293,7 @@ export default function Home() {
           </div>
 
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-            <h2 className="max-w-[620px] font-serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] text-[#eee4d4] sm:text-7xl lg:text-[90px]">
+            <h2 className="max-w-[620px] serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] text-[#eee4d4] sm:text-7xl lg:text-[90px]">
               {lines("house")[0]}
             </h2>
 
@@ -318,7 +318,7 @@ export default function Home() {
                 THREE DOORWAYS · ONE HOUSE
               </span>
 
-              <h2 className="mt-7 font-serif text-6xl font-normal leading-none tracking-[-0.04em] text-[#eee4d4] sm:text-7xl lg:text-[82px]">
+              <h2 className="mt-7 serif text-6xl font-normal leading-none tracking-[-0.04em] text-[#eee4d4] sm:text-7xl lg:text-[82px]">
                 Choose your <em className="text-[#b99b6c]">way in.</em>
               </h2>
             </div>
@@ -346,7 +346,7 @@ export default function Home() {
 
                   <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/50 transition-opacity duration-500 group-hover:from-black/45" />
 
-                  <span className="absolute left-6 top-6 font-serif text-2xl text-[#f2e9d9]">
+                  <span className="absolute left-6 top-6 serif text-2xl text-[#f2e9d9]">
                     {d.number}
                   </span>
 
@@ -360,7 +360,7 @@ export default function Home() {
                 </div>
 
                 <div className="border-b border-white/15 pb-7 pt-7">
-                  <h3 className="font-serif text-3xl font-normal leading-tight text-[#eee4d4] transition-colors duration-300 group-hover:text-[#c3a77a] sm:text-4xl">
+                  <h3 className="serif text-3xl font-normal leading-tight text-[#eee4d4] transition-colors duration-300 group-hover:text-[#c3a77a] sm:text-4xl">
                     {d.title}
                   </h3>
 
