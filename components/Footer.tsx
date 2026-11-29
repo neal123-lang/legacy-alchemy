@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export function Footer(){return <footer className="footer"><div>THE HOUSE OF LEGACY ALCHEMY™<br/><span style={{color:'#8c8069'}}>A place to return.</span></div><div className="footer-links"><Link href="/">The House</Link><Link href="/pilgrimage">Pilgrimage</Link><Link href="/book">The Book</Link><Link href="/hearth">The Hearth</Link></div><div>© THE HOUSE OF LEGACY ALCHEMY™</div></footer>}
