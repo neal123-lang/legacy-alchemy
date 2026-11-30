@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import copy from "@/lib/copy.json";
@@ -40,357 +39,377 @@ const doorways = [
 ];
 
 const imageTransition =
-  "transition-transform duration-[1500ms] ease-out group-hover:scale-[1.06]";
+  "transition-transform duration-[1800ms] ease-out group-hover:scale-[1.045]";
+
+const eyebrow =
+  "flex items-center gap-3 text-[9px] font-medium tracking-[0.28em] text-[#a58b60]";
+
+const bodyCopy =
+  "space-y-4 text-[13px] font-light leading-[2.1] tracking-[0.015em] text-[#756e61]";
+
+const sectionHeading =
+  "relative mt-14 serif text-6xl font-normal leading-[0.94] tracking-[-0.035em] sm:text-7xl xl:text-[88px]";
 
 export default function Home() {
+  const threshold = lines("threshold");
+  const fire = lines("fire");
+  const well = lines("well");
+  const house = lines("house");
+
   return (
-    <main className="overflow-hidden bg-[#eae3d5] text-[#292820] selection:bg-[#aa9168] selection:text-white">
-
+    <main className="overflow-hidden bg-[#eae3d5] text-[#292820] selection:bg-[#a58b60] selection:text-white">
       {/* =====================================
-          HERO — THE THRESHOLD
-      ===================================== */}
+    HERO — THE HOUSE OF LEGACY ALCHEMY
+===================================== */}
 
-      <section className="relative grid min-h-[780px] bg-[#25251f] text-[#eee7d9] lg:min-h-[900px] lg:grid-cols-[48%_52%]">
+      <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#25211d] text-[#f3ecdf]">
+        {/* Full-screen background image */}
 
-        {/* Editorial content */}
-        <div className="relative z-10 flex flex-col justify-center px-7 py-24 sm:px-12 lg:px-[12%] lg:py-32">
-
-          <div className="mb-12 flex items-center gap-4 text-[9px] font-medium tracking-[0.32em] text-[#b59b70]">
-            <span className="h-px w-9 bg-[#b59b70]" />
-            THE HOUSE OF LEGACY ALCHEMY™
-          </div>
-
-          <h1 className="max-w-[700px] serif text-[clamp(4rem,7.5vw,8rem)] font-normal leading-[0.88] tracking-[-0.055em] text-[#f0e9dc]">
-            {lines("threshold")[0]}
-          </h1>
-
-          <div className="mt-10 max-w-[400px] space-y-4 text-[13px] font-light leading-[2.1] text-[#c3bbaa]">
-            {lines("threshold").slice(1).map((x, i) => (
-              <p key={i}>{x}</p>
-            ))}
-          </div>
-
-          <a
-            href="#house"
-            className="group mt-12 inline-flex w-fit items-center gap-12 border-b border-[#a78d65] pb-4 text-[10px] uppercase tracking-[0.22em] text-[#eee7d9] transition-all duration-500 hover:gap-16 hover:text-[#c9aa78]"
-          >
-            Enter the House
-            <span className="text-xl text-[#b59b70] transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-1">
-              ↘
-            </span>
-          </a>
-
-          <div className="mt-24 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-[8px] tracking-[0.2em] text-[#918a7e]">
-            <span>AN INVITATION TO BELONG</span>
-            <span>BUILT ON MEMORY · ROOTED IN LEGACY</span>
-          </div>
-        </div>
-
-        {/* Hero image */}
-        <div className="group relative min-h-[550px] overflow-hidden lg:min-h-full">
+        <div className="absolute inset-0">
           <Image
             src="/images/threshold.png"
-            alt="The Threshold — arrival and receiving"
+            alt="The House of Legacy Alchemy"
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 52vw"
-            className={`object-cover ${imageTransition}`}
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/10" />
-
-          <div className="absolute bottom-10 left-7 right-7 flex items-center justify-between text-[8px] tracking-[0.2em] text-white sm:left-12 sm:right-12">
-            <span className="text-[#d0b58a]">01</span>
-            <span>ARRIVAL & RECEIVING</span>
-            <span>THE THRESHOLD</span>
-          </div>
-
-          <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-180 text-[8px] tracking-[0.35em] text-white/80 [writing-mode:vertical-rl] lg:block">
-            A PLACE TO BEGIN
-          </div>
-        </div>
-
-        <div className="pointer-events-none absolute bottom-10 left-8 hidden items-center gap-5 text-[8px] tracking-[0.25em] text-white/50 lg:flex">
-          SCROLL TO DISCOVER
-          <span className="h-px w-12 bg-[#b59b70]" />
-        </div>
-      </section>
-
-      {/* =====================================
-          THE FIRE
-      ===================================== */}
-
-      <section
-        id="fire"
-        className="grid bg-[#eae3d5] lg:min-h-[760px] lg:grid-cols-[54%_46%]"
-      >
-        <div className="group relative min-h-[480px] overflow-hidden lg:min-h-[760px] order-2 lg:order-1">
-          <Image
-            src="/images/fire.png"
-            alt="The Fire — a warm hearth and room to rest"
-            fill
-            sizes="(max-width: 1024px) 100vw, 54vw"
-            className={`object-cover ${imageTransition}`}
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-
-          <div className="absolute bottom-9 left-8 right-8 flex justify-between text-[8px] tracking-[0.23em] text-white sm:left-12 sm:right-12">
-            <span>02 / THE ELEMENTS</span>
-            <span>THE FIRE</span>
-          </div>
-        </div>
-
-        <div className="relative flex flex-col justify-center px-8 py-24 sm:px-16 lg:px-[13%] lg:py-32 order-1 lg:order-2">
-          <span className="flex items-center gap-3 text-[9px] tracking-[0.25em] text-[#a38a64]">
-            <span className="h-px w-8 bg-[#a38a64]" />
-            THE FIRE · WARMTH & BELONGING
-          </span>
-
-          <span className="absolute right-10 top-12 serif text-[100px] leading-none text-[#a58b60]/20 lg:right-14 lg:top-20 lg:text-[130px]">
-            02
-          </span>
-
-          <h2 className="relative mt-14 serif text-6xl font-normal leading-[0.98] tracking-[-0.04em] sm:text-7xl xl:text-[82px]">
-            {lines("fire")[1]}
-            <br />
-            <em className="font-normal text-[#a38a64]">
-              {lines("fire")[2]}
-            </em>
-          </h2>
-
-          <div className="mt-8 max-w-[390px] space-y-4 text-[13px] font-light leading-[2.1] text-[#756e61]">
-            {lines("fire").slice(3).map((x, i) => (
-              <p key={i}>{x}</p>
-            ))}
-          </div>
-
-          <a
-            href="#well"
-            className="group mt-10 inline-flex w-fit items-center gap-12 border-b border-[#a38a64] pb-4 text-[10px] uppercase tracking-[0.2em] transition-all duration-500 hover:gap-16 hover:text-[#a38a64]"
-          >
-            Discover what lies within
-            <span className="text-xl text-[#a38a64] transition-transform duration-300 group-hover:translate-y-1">
-              ↓
-            </span>
-          </a>
-
-          <div className="mt-20 flex justify-between border-t border-[#b7aa94]/40 pt-5 text-[8px] tracking-[0.2em] text-[#9d927e]">
-            <span>THE ART OF GATHERING</span>
-            <span>02 — 04</span>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================
-          THE WELL
-      ===================================== */}
-
-      <section
-        id="well"
-        className="grid bg-[#e1d8c8] lg:min-h-[760px] lg:grid-cols-[46%_54%]"
-      >
-        <div className="order-2 relative flex flex-col justify-center px-8 py-24 sm:px-16 lg:order-1 lg:px-[15%] lg:py-32">
-          <span className="flex items-center gap-3 text-[9px] tracking-[0.25em] text-[#a38a64]">
-            <span className="h-px w-8 bg-[#a38a64]" />
-            THE WELL · DEPTH & ABUNDANCE
-          </span>
-
-          <span className="absolute right-10 top-12 serif text-[100px] leading-none text-[#a58b60]/20 lg:right-14 lg:top-20 lg:text-[130px]">
-            03
-          </span>
-
-          <h2 className="relative mt-14 serif text-6xl font-normal leading-[0.98] tracking-[-0.04em] sm:text-7xl xl:text-[82px]">
-            {lines("well")[1]}
-            <br />
-            <em className="font-normal text-[#a38a64]">
-              {lines("well")[2]}
-            </em>
-          </h2>
-
-          <div className="mt-8 max-w-[390px] space-y-4 text-[13px] font-light leading-[2.1] text-[#756e61]">
-            {lines("well").slice(3).map((x, i) => (
-              <p key={i}>{x}</p>
-            ))}
-          </div>
-
-          <a
-            href="#house"
-            className="group mt-10 inline-flex w-fit items-center gap-12 border-b border-[#a38a64] pb-4 text-[10px] uppercase tracking-[0.2em] transition-all duration-500 hover:gap-16 hover:text-[#a38a64]"
-          >
-            Discover the House
-            <span className="text-xl text-[#a38a64] transition-transform duration-300 group-hover:translate-y-1">
-              ↓
-            </span>
-          </a>
-
-          <div className="mt-20 flex justify-between border-t border-[#b7aa94]/40 pt-5 text-[8px] tracking-[0.2em] text-[#9d927e]">
-            <span>THE SOURCE OF ALL THINGS</span>
-            <span>03 — 04</span>
-          </div>
-        </div>
-
-        <div className="group order-2 relative min-h-[480px] overflow-hidden lg:order-1 lg:min-h-[760px]">
-          <Image
-            src="/images/well.png"
-            alt="The Well — water, depth and abundance"
-            fill
-            sizes="(max-width: 1024px) 100vw, 54vw"
-            className={`object-cover ${imageTransition}`}
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-
-          <div className="absolute bottom-9 left-8 right-8 flex justify-between text-[8px] tracking-[0.23em] text-white sm:left-12 sm:right-12">
-            <span>03 / THE ELEMENTS</span>
-            <span>THE WELL</span>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================
-          THE HOUSE OPENS
-      ===================================== */}
-
-      <section id="house" className="bg-[#25251f] text-[#eee7d9]">
-
-        {/* Cinematic house image */}
-        <div className="order-2 group relative h-[550px] overflow-hidden sm:h-[650px] lg:h-[720px] lg:order-1">
-          <Image
-            src="/images/house-opens.png"
-            alt="The layered architecture of the House"
-            fill
             sizes="100vw"
-            className={`object-cover ${imageTransition}`}
+            className="object-cover object-center"
           />
+        </div>
 
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        {/* Cinematic overlays */}
 
-          <div className="absolute left-[8%] top-1/2 max-w-[800px] -translate-y-1/2">
-            <span className="flex items-center gap-4 text-[9px] tracking-[0.3em] text-[#d0b58a]">
-              <span className="h-px w-9 bg-[#d0b58a]" />
-              THE HOUSE · A WORLD OF ITS OWN
+        <div className="absolute inset-0 bg-black/20" />
+
+        <div className="absolute inset-0 bg-gradient-to-r from-[#211b17]/90 via-[#211b17]/55 to-[#211b17]/5" />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-[#211b17]/45 via-transparent to-[#211b17]/20" />
+
+        {/* Hero content */}
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[1800px] flex-col justify-center px-7 pb-28 pt-36 sm:px-12 lg:px-[6.5%] lg:pb-32 lg:pt-40">
+          {/* Brand eyebrow */}
+
+          <div className="mb-8 flex items-center gap-3 text-[9px] font-medium tracking-[0.35em] text-[#d0b58a] sm:text-[10px]">
+            <span className="h-px w-9 bg-[#c1a477]" />
+            WELCOME TO
+          </div>
+
+          {/* Main heading */}
+
+          <h1 className="max-w-[900px] serif text-[clamp(4.5rem,9.5vw,10.5rem)] font-normal leading-[0.79] tracking-[-0.055em] text-[#f4ede1]">
+            <span className="block">The House of</span>
+
+            <span className="mt-3 block italic">Legacy</span>
+
+            <span className="mt-1 block italic">
+              Alchemy
+              <sup className="ml-2 align-super text-[0.38em] not-italic tracking-normal">
+                ™
+              </sup>
             </span>
+          </h1>
 
-            <h2 className="mt-8 serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] text-[#f0e8da] sm:text-8xl lg:text-[110px]">
-              A House of
-              <br />
-              Many Stories.
-            </h2>
-          </div>
+          {/* Subtitle */}
 
-          <span className="absolute bottom-9 right-8 text-[8px] tracking-[0.25em] text-white/80 sm:right-12">
-            04 / THE HOUSE OPENS
-          </span>
-        </div>
+          <h2 className="mt-10 max-w-[850px] serif text-3xl font-normal italic leading-tight text-[#e6d8c3] sm:text-4xl lg:text-[48px]">
+            A Journey Inward and Forward
+          </h2>
 
-        {/* Editorial introduction */}
-        <div className="mx-auto max-w-[1440px] px-7 py-24 sm:px-12 lg:px-[10%] lg:py-36">
-          <div className="mb-16 flex items-center gap-4 text-[9px] tracking-[0.25em] text-[#b59b70]">
-            <span className="h-px w-8 bg-[#b59b70]" />
-            HOME · THE HOUSE OPENS
-          </div>
+          {/* Introductory copy */}
 
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-            <h2 className="max-w-[620px] serif text-6xl font-normal leading-[0.95] tracking-[-0.04em] text-[#eee4d4] sm:text-7xl lg:text-[90px]">
-              {lines("house")[0]}
-            </h2>
-
-            <div className="max-w-[480px] space-y-5 text-[13px] font-light leading-[2.1] text-[#aaa294]">
-              {lines("house").slice(1, 9).map((x, i) => (
-                <p key={i}>{x}</p>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* =====================================
-            THREE DOORWAYS
-        ===================================== */}
-
-        <div className="mx-auto max-w-[1700px] px-7 pb-28 sm:px-12 lg:px-[8%] lg:pb-36">
-
-          <div className="mb-14 flex flex-col justify-between gap-8 lg:mb-20 lg:flex-row lg:items-end">
-            <div>
-              <span className="flex items-center gap-4 text-[9px] tracking-[0.28em] text-[#b59b70]">
-                <span className="h-px w-8 bg-[#b59b70]" />
-                THREE DOORWAYS · ONE HOUSE
-              </span>
-
-              <h2 className="mt-7 serif text-6xl font-normal leading-none tracking-[-0.04em] text-[#eee4d4] sm:text-7xl lg:text-[82px]">
-                Choose your <em className="text-[#b99b6c]">way in.</em>
-              </h2>
-            </div>
-
-            <p className="max-w-[250px] text-[9px] leading-7 tracking-[0.2em] text-[#8d8678] lg:text-right">
-              EVERY DOOR OPENS TO A DIFFERENT STORY.
+          <div className="mt-7 max-w-[610px] space-y-3 text-[15px] font-normal leading-[1.65] text-[#eee4d7] sm:text-[17px]">
+            <p>
+              A place for women who have lived much, given much, and are now
+              ready to create what comes next—with wisdom, depth, and intention.
             </p>
           </div>
 
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-            {doorways.map((d) => (
-              <Link
-                href={d.href}
-                key={d.title}
-                className="group block"
-              >
-                <div className="relative aspect-[0.78] overflow-hidden bg-[#39372f]">
+          {/* CTA */}
+
+          <a
+            href="#house"
+            className="group mt-16 inline-flex w-fit items-center gap-12 border border-[#d4c2a8]/75 px-7 py-5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f4ede1] transition-all duration-500 hover:border-[#d4b987] hover:bg-[#d4b987]/10"
+          >
+            <span>Enter the House</span>
+
+            <span className="text-lg transition-transform duration-500 group-hover:translate-x-2">
+              →
+            </span>
+          </a>
+        </div>
+
+        {/* Scroll indicator */}
+
+        <a
+          href="#fire"
+          className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[9px] font-medium tracking-[0.22em] text-white/80 transition-colors hover:text-[#d0b58a]"
+        >
+          <span>SCROLL TO EXPLORE</span>
+
+          <span className="animate-bounce text-sm">↓</span>
+        </a>
+      </section>
+
+      {/* =====================================
+    02 — EXPLORE THE ROOMS
+===================================== */}
+
+      <section
+        id="rooms"
+        className="bg-[#f4efe6] px-6 py-24 text-[#30251e] sm:px-10 sm:py-28 lg:px-[5.5%] lg:py-32"
+      >
+        {/* Section heading */}
+
+        <div className="mx-auto mb-16 max-w-3xl text-center sm:mb-20">
+          <span className="text-[9px] font-medium tracking-[0.32em] text-[#a58b60] sm:text-[10px]">
+            THE HOUSE OPENS
+          </span>
+
+          <h2 className="mt-7 serif text-5xl font-normal italic leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[82px]">
+            Explore the Rooms
+          </h2>
+
+          <p className="mt-6 text-xl italic text-[#96795b] sm:text-[16px]">
+            Each one an invitation to go a little deeper.
+          </p>
+        </div>
+
+        {/* Four room cards */}
+
+        <div className="mx-auto grid max-w-[1700px] grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-7">
+          {[
+            {
+              number: "I",
+              title: "The Threshold",
+              subtitle: "Arrival & Receiving",
+              image: "/images/threshold.png",
+              href: "#threshold",
+              alt: "The Threshold — a sunlit architectural entrance",
+            },
+            {
+              number: "II",
+              title: "Beside the Fire",
+              subtitle: "Encounter & Recognition",
+              image: "/images/fire.png",
+              href: "#fire",
+              alt: "A warm fireplace in an elegant interior",
+            },
+            {
+              number: "III",
+              title: "The Well",
+              subtitle: "Depth & Philosophical Ground",
+              image: "/images/well.png",
+              href: "#well",
+              alt: "Water flowing from a beautiful stone fountain",
+            },
+            {
+              number: "IV",
+              title: "The House Opens",
+              subtitle: "The journey forward",
+              image: "/images/house-opens.png",
+              href: "#house",
+              alt: "An elegant architectural interior with open archways",
+            },
+          ].map((room) => (
+            <a
+              key={room.number}
+              href={room.href}
+              className="group block text-center"
+            >
+              {/* Arched image frame */}
+
+              <div className="relative aspect-[0.78] overflow-hidden p-[6px] transition-colors duration-500 group-hover:border-[#a58b60]">
+                <div className="relative h-full w-full overflow-hidden rounded-t-full">
                   <Image
-                    src={d.img}
-                    alt={d.title}
+                    src={room.image}
+                    alt={room.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className={`object-cover ${imageTransition}`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-[1.06]"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/50 transition-opacity duration-500 group-hover:from-black/45" />
-
-                  <span className="absolute left-6 top-6 serif text-2xl text-[#f2e9d9]">
-                    {d.number}
-                  </span>
-
-                  <span className="absolute bottom-7 left-6 text-[8px] tracking-[0.23em] text-white">
-                    {d.category}
-                  </span>
-
-                  <span className="absolute right-6 top-6 text-xl text-[#e5d4b5] transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1">
-                    ↗
-                  </span>
+                  <div className="absolute inset-0 bg-[#30251e]/0 transition-colors duration-700 group-hover:bg-[#30251e]/10" />
                 </div>
+              </div>
 
-                <div className="border-b border-white/15 pb-7 pt-7">
-                  <h3 className="serif text-3xl font-normal leading-tight text-[#eee4d4] transition-colors duration-300 group-hover:text-[#c3a77a] sm:text-4xl">
-                    {d.title}
-                  </h3>
+              {/* Room information */}
 
-                  <p className="mt-4 max-w-[350px] text-[12px] font-light leading-7 text-[#aaa294]">
-                    {d.sub}
-                  </p>
+              <div className="pt-7">
+                <span className="serif text-lg text-[#b08c59]">
+                  {room.number}
+                </span>
 
-                  <div className="mt-7 flex items-center justify-between text-[9px] uppercase tracking-[0.2em] text-[#c0a77f]">
-                    <span className="border-b border-[#a58b60]/50 pb-2 transition-all duration-300 group-hover:border-[#d5bb8f]">
-                      {d.action}
-                    </span>
+                <h3 className="mt-2 serif text-[26px] font-normal leading-tight tracking-[0.005em] text-[#30251e] transition-colors duration-300 group-hover:text-[#a17f53] sm:text-[28px]">
+                  {room.title}
+                </h3>
 
-                    <span className="text-lg transition-transform duration-300 group-hover:translate-x-2">
-                      →
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+                <p className="mt-3 text-[16px] italic text-[#947454]">
+                  {room.subtitle}
+                </p>
 
-        {/* Closing statement */}
-        <div className="border-t border-white/10 px-7 py-10 sm:px-12">
-          <div className="mx-auto flex max-w-375 flex-col justify-between gap-5 text-[8px] tracking-[0.22em] text-[#958c7d] sm:flex-row">
-            <span>THE HOUSE OF LEGACY ALCHEMY™</span>
-            <span>COME AS YOU ARE. LEAVE WITH A STORY.</span>
-          </div>
+                <span className="mt-5 inline-block h-px w-0 bg-[#a58b60] transition-all duration-500 group-hover:w-12" />
+              </div>
+            </a>
+          ))}
         </div>
       </section>
+
+      
+{/* =====================================
+    03 — THE PHILOSOPHY
+===================================== */}
+
+<section
+  id="philosophy"
+  className="relative flex min-h-[620px] items-center justify-center overflow-hidden bg-[#2c2019] px-6 py-32 text-[#f2e8d9] sm:min-h-[680px] sm:px-12 lg:min-h-[700px] lg:py-40"
+>
+  <div className="mx-auto w-full max-w-[1200px] text-center">
+
+    {/* Main statement */}
+
+    <h2 className="mx-auto max-w-[1120px] serif text-[clamp(2.5rem,5.1vw,4.8rem)] font-normal italic leading-[1.12] tracking-[-0.025em] text-[#f2e8d9]">
+
+      <span className="block">
+        There comes a time when the life you've built
+      </span>
+
+      <span className="block">
+        begins asking for something more.
+      </span>
+
+    </h2>
+
+    {/* Decorative divider */}
+
+    <div className="mx-auto mt-12 h-px w-28 bg-[#b59b70]" />
+
+    {/* Supporting statement */}
+
+    <p className="mt-10 text-lg font-normal italic leading-relaxed text-[#c9ad88] sm:text-xl lg:text-[16px]">
+      A space for reflection, choice, and what comes next.
+    </p>
+
+  </div>
+</section>
+
+
+     
+{/* =====================================
+    04 — THE KEEPER OF THE FIRE
+===================================== */}
+
+<section
+  id="keeper"
+  className="bg-[#e9dfd1] px-6 py-20 text-[#30251e] sm:px-10 sm:py-28 lg:px-[5.8%] lg:py-32"
+>
+  <div className="mx-auto grid max-w-[1600px] items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-[7.5%]">
+
+    {/* Keeper portrait */}
+
+    <div className="group relative aspect-[1.08] w-full overflow-hidden bg-[#d8cabb] sm:aspect-[1.1] lg:aspect-[1.07]">
+      <Image
+        src="/images/keeper.png"
+        alt="The Keeper of the Fire"
+        fill
+        priority
+        sizes="(max-width: 1024px) 100vw, 48vw"
+        className="object-cover object-center transition-transform duration-[1500ms] ease-out group-hover:scale-[1.025]"
+      />
+    </div>
+
+    {/* Editorial content */}
+
+    <div className="flex flex-col justify-center py-4 lg:py-12">
+
+      <span className="mb-8 text-[9px] font-medium tracking-[0.3em] text-[#987b57] sm:text-[10px]">
+        THE KEEPER OF THE FIRE
+      </span>
+
+      <h2 className="max-w-[650px] serif text-5xl font-normal italic leading-[0.98] tracking-[-0.035em] text-[#30251e] sm:text-6xl lg:text-[78px]">
+        A presence beside
+        <br className="hidden sm:block" />
+        you
+      </h2>
+
+      <p className="mt-9 max-w-[640px] font-light text-xl font-normal leading-[1.65] text-[#382d25] sm:text-[16px]">
+        This part of the House introduces Tina and her presence,
+        philosophy, and invitation—using her supplied words and
+        imagery.
+      </p>
+
+      <Link
+        href="/hearth"
+        className="group mt-8 inline-flex w-fit items-center gap-3 border border-[#a58b60] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.19em] text-[#30251e] transition-all duration-500 hover:bg-[#30251e] hover:text-[#f4ecdf]"
+      >
+        Meet the Keeper
+
+        <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
+          →
+        </span>
+      </Link>
+
+    </div>
+  </div>
+</section>
+
+
+{/* =====================================
+    05 — BEGIN HERE / DISCERNMENT & CHOICE
+===================================== */}
+
+<section
+  id="begin-here"
+  className="bg-[#f4efe6] px-6 py-24 text-[#30251e] sm:px-10 sm:py-28 lg:py-32"
+>
+  <div className="mx-auto flex max-w-[1500px] flex-col items-center text-center">
+
+    {/* Section label */}
+
+    <span className="text-[10px] font-medium tracking-[0.3em] text-[#987b57]">
+      BEGIN HERE
+    </span>
+
+    {/* Heading */}
+
+    <h2 className="mt-8 serif text-5xl font-normal italic leading-[1.05] tracking-[-0.04em] text-[#30251e] sm:text-6xl lg:text-[84px]">
+      Discernment &amp; Choice
+    </h2>
+
+    {/* Feature image */}
+
+    <div className="group relative mt-12 aspect-[2.05/1] w-full max-w-[1125px] overflow-hidden bg-[#e5d8c8] sm:mt-14">
+      <Image
+        src="/images/book.png"
+        alt="A quiet moment of reflection in a sunlit home"
+        fill
+        sizes="(max-width: 768px) 100vw, 1125px"
+        className="object-cover object-center transition-transform duration-[1500ms] ease-out group-hover:scale-[1.025]"
+      />
+    </div>
+
+    {/* Image caption */}
+
+    <p className="mt-6 serif text-xl italic leading-relaxed text-[#947454] sm:mt-7 sm:text-[25px]">
+      An invitation to begin with intention.
+    </p>
+
+    {/* Return CTA */}
+
+    <Link
+      href="/sovereign-seat"
+      className="group mt-5 inline-flex items-center gap-3 border border-[#a58b60] px-7 py-4 text-[10px] font-medium uppercase tracking-[0.19em] text-[#30251e] transition-all duration-500 hover:bg-[#30251e] hover:text-[#f4ecdf]"
+    >
+      Book Your Seat
+
+      <span className="text-base transition-transform duration-300 group-hover:-translate-y-1">
+        ↑
+      </span>
+    </Link>
+
+  </div>
+</section>
+
+
     </main>
   );
 }
