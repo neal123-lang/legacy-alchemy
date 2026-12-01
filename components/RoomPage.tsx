@@ -27,163 +27,127 @@ export function RoomPage({
   links = [],
 }: RoomPageProps) {
   return (
-    <main className="overflow-hidden bg-[#eae3d5] text-[#292820]">
+    <main className="relative bg-[#eae3d5] text-[#292820]">
 
       {/* ========================================
-          EDITORIAL INTRODUCTION
+          EDITORIAL SPLIT SCREEN
+          LEFT: STICKY IMAGE
+          RIGHT: SCROLLING CONTENT
       ======================================== */}
 
-      <section className="relative px-7 pb-24 pt-28 sm:px-12 sm:pb-32 sm:pt-36 lg:px-[12%] lg:pb-40 lg:pt-40">
+      
+{/* EDITORIAL SPLIT SCREEN */}
 
-        {/* Decorative background number */}
-        <span className="pointer-events-none absolute right-[-20px] top-20 select-none serif text-[240px] leading-none text-[#a58b60]/[0.045] sm:right-10 sm:text-[340px] lg:right-[8%] lg:top-16 lg:text-[440px]">
-          01
-        </span>
+<section className="relative w-full">
 
-        <div className="relative mx-auto max-w-[1400px]">
+  <div className="grid lg:grid-cols-[45%_55%]">
 
-          {/* Breadcrumb */}
-          <div className="mb-16 flex flex-wrap items-center gap-3 text-[8px] uppercase tracking-[0.25em] text-[#968b78] sm:mb-24">
-            <Link
-              href="/"
-              className="transition-colors hover:text-[#a58b60]"
-            >
-              The House
-            </Link>
-            <span className="text-[#b69b70]">/</span>
-            <span className="text-[#a58b60]">{title}</span>
-          </div>
+    {/* LEFT — STICKY IMAGE */}
 
-          {/* Eyebrow */}
-          <div className="flex items-center gap-4 text-[9px] font-medium tracking-[0.3em] text-[#a58b60]">
-            <span className="h-px w-10 bg-[#a58b60]" />
-            {eyebrow}
-          </div>
+    <div className="relative lg:sticky lg:top-[100px] lg:h-[calc(100vh-100px)] lg:self-start">
 
-          {/* Main title */}
-          <h1 className="relative mt-10 max-w-[1100px] serif text-[clamp(4.5rem,11vw,11rem)] font-normal leading-[0.83] tracking-[-0.055em] text-[#292820]">
-            {title}
-            <span className="ml-2 align-top serif text-2xl text-[#a58b60] sm:text-4xl">
-              .
+      <div className="group relative h-[55vh] min-h-[400px] overflow-hidden bg-[#d8cabb] lg:h-full">
+
+        {image && (
+          <Image
+            src={image}
+            alt={alt || title}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="object-cover object-center transition-transform duration-[1800ms] ease-out group-hover:scale-[1.025]"
+          />
+        )}
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10" />
+
+        <div className="absolute bottom-9 left-8 right-8 sm:bottom-12 sm:left-10">
+          <span className="block text-[9px] tracking-[0.28em] text-white/90">
+            THE HOUSE OF LEGACY ALCHEMY™
+          </span>
+
+          <div className="mt-5 flex items-center gap-3">
+            <span className="h-px w-10 bg-[#d3b88d]" />
+            <span className="text-[9px] tracking-[0.2em] text-white/90">
+              {imageCaption}
             </span>
-          </h1>
-
-          {/* Decorative divider */}
-          <div className="my-16 flex items-center gap-5 sm:my-20">
-            <span className="h-px w-16 bg-[#a58b60]" />
-            <span className="serif text-xl text-[#a58b60]">✳</span>
-            <span className="h-px flex-1 bg-[#b8aa94]/50" />
-          </div>
-
-          {/* Editorial copy */}
-          <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
-
-            <div className="flex flex-col justify-between">
-              <div>
-                <span className="text-[9px] tracking-[0.25em] text-[#a58b60]">
-                  THE BEGINNING OF SOMETHING MEANINGFUL
-                </span>
-              </div>
-
-              <div className="mt-10 hidden lg:block">
-                <span className="block serif text-5xl text-[#a58b60]/60">
-                  ❧
-                </span>
-                <span className="mt-5 block text-[8px] tracking-[0.25em] text-[#968b78]">
-                  A STORY UNFOLDS
-                </span>
-              </div>
-            </div>
-
-            <div className="max-w-[760px]">
-
-              <div className="space-y-7">
-                {lines.map((line, i) => {
-                  const isQuiet =
-                    line.length < 58 && i % 5 === 0;
-
-                  return (
-                    <p
-                      key={i}
-                      className={
-                        isQuiet
-                          ? "serif text-2xl italic leading-relaxed text-[#9b815b] sm:text-3xl"
-                          : "text-[14px] font-light leading-[2.15] text-[#70695d] sm:text-[15px] sm:leading-[2.2]"
-                      }
-                    >
-                      {line}
-                    </p>
-                  );
-                })}
-              </div>
-
-              <div className="mt-16 flex items-center gap-5">
-                <span className="h-px w-12 bg-[#a58b60]" />
-                <span className="serif text-lg italic text-[#a58b60]">
-                  The journey is yours.
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom metadata */}
-          <div className="mt-24 flex flex-wrap justify-between gap-5 border-t border-[#b8aa94]/50 pt-6 text-[8px] tracking-[0.23em] text-[#998e7d]">
-            <span>THE HOUSE OF LEGACY ALCHEMY™</span>
-            <span>AN INVITATION TO EXPLORE</span>
           </div>
         </div>
-      </section>
 
-      {/* ========================================
-          CINEMATIC FULL-BLEED IMAGE
-      ======================================== */}
+      </div>
+    </div>
 
-      {image && (
-        <section className="bg-[#25251f]">
-          <div className="group relative h-[65vh] min-h-[430px] max-h-[850px] overflow-hidden sm:h-[75vh] lg:h-[85vh]">
 
-            <Image
-              src={image}
-              alt={alt || ""}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.035]"
-            />
+    {/* RIGHT — SCROLLING CONTENT */}
 
-            {/* Cinematic overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
+    <div className="relative min-h-screen px-7 pb-24 pt-20 sm:px-12 sm:pt-28 lg:min-h-[calc(100vh-112px)] lg:px-[10%] lg:pb-28 lg:pt-20 xl:px-[12%]">
 
-            <div className="absolute inset-0 bg-gradient-to-r from-black/15 via-transparent to-transparent" />
+      <div className="mx-auto max-w-[760px]">
 
-            {/* Image content */}
-            <div className="absolute bottom-10 left-7 right-7 flex flex-col justify-between gap-6 sm:bottom-14 sm:left-12 sm:right-12 lg:bottom-16 lg:left-[10%] lg:right-[10%] lg:flex-row lg:items-end">
+        {/* Breadcrumb */}
 
-              <div>
-                <span className="mb-5 block text-[8px] tracking-[0.3em] text-[#d3b88d]">
-                  THE PILGRIMAGE · 01
-                </span>
+        <div className="mb-16 flex items-center gap-3 text-[9px] uppercase tracking-[0.22em] text-[#968b78]">
+          <Link href="/" className="hover:text-[#a58b60]">
+            The House
+          </Link>
+          <span>/</span>
+          <span className="text-[#a58b60]">{title}</span>
+        </div>
 
-                <h2 className="max-w-[750px] serif text-4xl font-normal leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-                  The beauty is in
-                  <br />
-                  the becoming.
-                </h2>
-              </div>
+        {/* Eyebrow */}
 
-              <div className="flex items-center gap-4 text-[8px] tracking-[0.22em] text-white/80">
-                <span className="h-px w-9 bg-[#d3b88d]" />
-                {imageCaption}
-              </div>
-            </div>
+        <div className="flex items-center gap-4 text-[9px] tracking-[0.3em] text-[#a58b60]">
+          <span className="h-px w-10 bg-[#a58b60]" />
+          {eyebrow}
+        </div>
 
-            {/* Image frame index */}
-            <span className="absolute right-7 top-10 text-[8px] tracking-[0.25em] text-white/80 sm:right-12">
-              A VISUAL REFLECTION
-            </span>
-          </div>
-        </section>
-      )}
+        {/* Heading */}
+
+        <h1 className="mt-10 max-w-[700px] serif text-[clamp(3.5rem,6vw,6.5rem)] font-normal leading-[0.98] tracking-[-0.045em] text-[#292820]">
+          {title}
+        </h1>
+
+        {/* Divider */}
+
+        <div className="my-12 flex items-center gap-5">
+          <span className="h-px w-16 bg-[#a58b60]" />
+          <span className="serif text-xl text-[#a58b60]">✳</span>
+          <span className="h-px flex-1 bg-[#b8aa94]/50" />
+        </div>
+
+        {/* Editorial copy */}
+
+        <div className="space-y-8">
+          {lines.map((line, i) => (
+            <p
+              key={i}
+              className={
+                line.length < 58 && i % 5 === 0
+                  ? "serif text-2xl italic leading-relaxed text-[#9b815b] sm:text-3xl"
+                  : "text-sm font-light leading-[2.15] text-[#70695d] sm:text-[15px]"
+              }
+            >
+              {line}
+            </p>
+          ))}
+        </div>
+
+        {/* Closing statement */}
+
+        <div className="mt-16 flex items-center gap-5">
+          <span className="h-px w-12 bg-[#a58b60]" />
+          <span className="serif text-lg italic text-[#a58b60]">
+            The journey is yours.
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 
       {/* ========================================
           EXPLORE THE NEXT CHAPTERS
@@ -195,9 +159,11 @@ export function RoomPage({
           <div className="mx-auto max-w-[1450px]">
 
             {/* Section heading */}
+
             <div className="mb-16 flex flex-col justify-between gap-8 lg:mb-24 lg:flex-row lg:items-end">
 
               <div>
+
                 <div className="mb-7 flex items-center gap-4 text-[9px] tracking-[0.28em] text-[#b59b70]">
                   <span className="h-px w-9 bg-[#b59b70]" />
                   CONTINUE YOUR JOURNEY
@@ -210,15 +176,19 @@ export function RoomPage({
                     to discover.
                   </em>
                 </h2>
+
               </div>
 
               <p className="max-w-[280px] text-[11px] font-light leading-7 text-[#a49c8d]">
                 Every path holds a story. Every story has the power to take
                 you somewhere new.
               </p>
+
             </div>
 
+
             {/* Navigation cards */}
+
             <div className="grid grid-cols-1 border-t border-white/15 md:grid-cols-2">
 
               {links.map((link, i) => (
@@ -231,7 +201,9 @@ export function RoomPage({
                       : "md:pl-12"
                   }`}
                 >
+
                   <div className="flex items-center justify-between">
+
                     <span className="serif text-lg text-[#a58b60]">
                       0{i + 1}
                     </span>
@@ -239,9 +211,11 @@ export function RoomPage({
                     <span className="text-lg text-[#a58b60] transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1">
                       ↗
                     </span>
+
                   </div>
 
                   <div className="mt-9 flex items-end justify-between gap-4">
+
                     <h3 className="max-w-[420px] serif text-3xl font-normal leading-tight text-[#eee7d9] transition-colors duration-300 group-hover:text-[#c5a777] sm:text-4xl">
                       {link.label}
                     </h3>
@@ -249,15 +223,21 @@ export function RoomPage({
                     <span className="mb-2 hidden text-[8px] uppercase tracking-[0.2em] text-[#9d927e] transition-colors group-hover:text-[#c5a777] sm:block">
                       EXPLORE
                     </span>
+
                   </div>
+
                 </Link>
               ))}
+
             </div>
 
+
             {/* Closing statement */}
+
             <div className="mt-24 flex flex-col justify-between gap-7 border-t border-white/15 pt-8 sm:flex-row sm:items-center">
 
               <div>
+
                 <span className="text-[8px] tracking-[0.25em] text-[#9c927f]">
                   THE HOUSE OF LEGACY ALCHEMY™
                 </span>
@@ -265,6 +245,7 @@ export function RoomPage({
                 <p className="mt-3 serif text-2xl italic text-[#b99b6c]">
                   Walk with intention.
                 </p>
+
               </div>
 
               <Link
@@ -272,14 +253,19 @@ export function RoomPage({
                 className="group inline-flex items-center gap-5 text-[9px] uppercase tracking-[0.2em] text-[#d5c7ae] transition-colors hover:text-[#c5a777]"
               >
                 Return to the House
+
                 <span className="text-lg transition-transform duration-300 group-hover:-translate-x-2">
                   ←
                 </span>
+
               </Link>
+
             </div>
+
           </div>
         </section>
       )}
+
     </main>
   );
 }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import copy from "@/lib/copy.json";
 
+
 const c = copy as Record<string, string[]>;
 
 function lines(key: string) {
@@ -67,7 +68,7 @@ export default function Home() {
 
         <div className="absolute inset-0">
           <Image
-            src="/images/threshold.png"
+            src="/images/hero.jpeg"
             alt="The House of Legacy Alchemy"
             fill
             priority
@@ -78,11 +79,11 @@ export default function Home() {
 
         {/* Cinematic overlays */}
 
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-black/10" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#211b17]/90 via-[#211b17]/55 to-[#211b17]/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#211b17]/50 via-[#211b17]/35 to-[#211b17]/5" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#211b17]/45 via-transparent to-[#211b17]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#211b17]/15 via-transparent to-[#211b17]/10" />
 
         {/* Hero content */}
 
@@ -183,7 +184,7 @@ export default function Home() {
               title: "The Threshold",
               subtitle: "Arrival & Receiving",
               image: "/images/threshold.png",
-              href: "#threshold",
+              href: "/threshold",
               alt: "The Threshold — a sunlit architectural entrance",
             },
             {
@@ -191,7 +192,7 @@ export default function Home() {
               title: "Beside the Fire",
               subtitle: "Encounter & Recognition",
               image: "/images/fire.png",
-              href: "#fire",
+              href: "/fire",
               alt: "A warm fireplace in an elegant interior",
             },
             {
@@ -199,7 +200,7 @@ export default function Home() {
               title: "The Well",
               subtitle: "Depth & Philosophical Ground",
               image: "/images/well.png",
-              href: "#well",
+              href: "/the-well",
               alt: "Water flowing from a beautiful stone fountain",
             },
             {
@@ -207,11 +208,11 @@ export default function Home() {
               title: "The House Opens",
               subtitle: "The journey forward",
               image: "/images/house-opens.png",
-              href: "#house",
+              href: "/the-house-opens",
               alt: "An elegant architectural interior with open archways",
             },
           ].map((room) => (
-            <a
+            <Link
               key={room.number}
               href={room.href}
               className="group block text-center"
@@ -249,7 +250,7 @@ export default function Home() {
 
                 <span className="mt-5 inline-block h-px w-0 bg-[#a58b60] transition-all duration-500 group-hover:w-12" />
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -291,6 +292,8 @@ export default function Home() {
 
   </div>
 </section>
+
+
 
 
      
