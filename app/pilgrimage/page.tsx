@@ -1,11 +1,13 @@
 
 import copy from "@/lib/copy.json";
 import { RoomPage } from "@/components/RoomPage";
+import PilgrimagePathways from "@/components/PilgrimagePathways";
 
 const c = copy as Record<string, string[]>;
 
 export default function Page() {
   return (
+    <>
     <RoomPage
       title="The Pilgrimage"
       eyebrow="A JOURNEY OF DISCOVERY"
@@ -20,5 +22,7 @@ export default function Page() {
         { label: "Come... Walk With Me", href: "/come-walk-with-me" },
       ]}
     />
+    <PilgrimagePathways />
+    </>
   );
 }
