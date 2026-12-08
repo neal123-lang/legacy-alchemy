@@ -22,7 +22,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 w-full border-b border-[#b49a70]/20 bg-[#25251f]/95 text-[#eee7d9] backdrop-blur-xl">
 
-        <div className="mx-auto flex h-[82px] max-w-[1800px] items-center justify-between px-6 sm:px-10 lg:h-[100px] lg:px-[8%]">
+        <div className="mx-auto flex h-[82px] max-w-[1280px] items-center justify-between px-6 sm:px-10 lg:h-[100px]">
 
           {/* BRAND IDENTITY */}
           <Link
@@ -77,10 +77,10 @@ export function Header() {
           <div className="flex items-center gap-5">
 
             <Link
-              href="/#house"
+              href="/begin-here"
               className="hidden items-center gap-5 border border-[#a58b60]/60 px-5 py-3 text-[8px] uppercase tracking-[0.2em] text-[#d9c5a1] transition-all duration-500 hover:border-[#d2b787] hover:bg-[#a58b60]/10 md:inline-flex"
             >
-              Enter the House
+              Begin Here
               <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
                 ↗
               </span>

@@ -75,18 +75,18 @@ function Manuscript({
   const content = finalLink ? lines.slice(1, -1) : lines.slice(1);
 
   return (
-    <div className="mx-auto max-w-[660px] px-6 pb-28 pt-16 sm:px-10 sm:pb-36 sm:pt-24 lg:pt-28">
+    <div className="mx-auto max-w-[1200px] px-6 pb-28 pt-16 sm:px-10 sm:pb-36 sm:pt-24 lg:pt-28">
       <Reveal>
-        <div className="mb-10 flex items-center justify-center gap-5">
+        <div className="mb-10 flex items-center gap-5">
           <span className="h-px w-10 bg-[#c6b48a]" />
-          <span className="text-[9px] uppercase tracking-[0.32em] text-[#99815c]">
+          <span className="serif text-[20px] italic uppercase text-[#99815c]">
             {title}
           </span>
           <span className="h-px w-10 bg-[#c6b48a]" />
         </div>
       </Reveal>
 
-      <div className="space-y-8 text-[17px] leading-[1.85] text-[#625b52] sm:text-[19px] sm:leading-[1.85]">
+      <div className="space-y-8 text-[16px] leading-[1.85] text-[#625b52] sm:text-[16px] sm:leading-[1.85]">
         {content.map((line, index) => (
           <Reveal key={`${index}-${line.slice(0, 12)}`} delay={0.02}>
             <p className="whitespace-pre-line">{line}</p>
@@ -144,7 +144,7 @@ function ExperienceSection({
           src={image}
           alt={alt}
           priority={priority}
-          className={`mx-auto w-full max-w-[1440px] ${imageWrapperClassName}`}
+          className={`mx-auto w-full max-w-[1200px] ${imageWrapperClassName}`}
           imageClassName={imageClassName}
         />
       </Reveal>
@@ -223,16 +223,16 @@ const beginHere = c.begin ?? [];
     <SectionImage
       src="/images/house-opens.png"
       alt="The architecture and passages of the House"
-      className="mx-auto h-[52vh] min-h-[390px] max-h-[720px] w-full max-w-[1440px] sm:h-[65vh]"
+      className="mx-auto h-[52vh] min-h-[390px] max-h-[720px] w-full max-w-[1200px] sm:h-[65vh]"
       imageClassName="object-[center_45%]"
     />
   </Reveal>
 
-  <div className="mx-auto max-w-[1100px] px-6 pb-28 pt-20 sm:px-10 sm:pb-36 sm:pt-28">
+  <div className="mx-auto max-w-[1200px] px-6 pb-28 pt-20 sm:px-10 sm:pb-36 sm:pt-28">
 
     {/* Approved introduction */}
 
-    <Reveal className="mx-auto max-w-[680px] text-center">
+    <Reveal className="max-w-[680px]">
 
       <span className="text-[10px] uppercase tracking-[0.32em] text-[#99815c]">
         The House Opens
@@ -242,9 +242,9 @@ const beginHere = c.begin ?? [];
         The House Opens
       </h2>
 
-      <div className="mx-auto my-12 h-px w-14 bg-[#c6b48a]" />
+      <div className="my-12 h-px w-14 bg-[#c6b48a]" />
 
-      <div className="space-y-7 serif text-xl leading-[1.8] text-[#625b52] sm:text-2xl">
+      <div className="space-y-7 text-[16px] leading-[1.8] text-[#625b52]">
         <p>You are here.</p>
 
         <p>
@@ -268,59 +268,76 @@ const beginHere = c.begin ?? [];
 
     </Reveal>
 
+    {/* THE THREE DEEPER DOORWAYS */}
+
+<section className="relative mt-24 sm:mt-20">
+
+  {/* Section introduction */}
+  <Reveal className="mx-auto mb-16 max-w-2xl text-center sm:mb-20">
+    <span className="text-[9px] uppercase tracking-[0.38em] text-[#9c825c]">
+      Beyond the Threshold
+    </span>
+
+    <h2 className="mt-6 serif text-4xl font-normal leading-[1.08] tracking-[-0.04em] text-[#30271f] sm:text-6xl">
+      Three doorways.
+      <br />
+      <span className="italic">One House.</span>
+    </h2>
+
+    <div className="mx-auto mt-9 flex items-center justify-center gap-4">
+      <span className="h-px w-12 bg-[#b49a72]" />
+      <span className="serif text-lg text-[#a58b60]">✳</span>
+      <span className="h-px w-12 bg-[#b49a72]" />
+    </div>
+  </Reveal>
+
+  {/* Doorway cards */}
+  <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7">
+
+   
+{/* 01 — THE PILGRIMAGE */}
+<Doorway
+  number="01"
+  title="The Pilgrimage"
+  description="Walk with me."
+  alt="A winding countryside path through the landscape"
+  href="/pilgrimage"
+  image="/images/pilgrimage.png"
+/>
+
+{/* 02 — THE BOOK OF REMEMBRANCE */}
+<Doorway
+  number="02"
+  title="The Book of Remembrance"
+  description="A Pilgrimage Through Remembered Lives"
+  alt="An open book resting in a quiet, sunlit room"
+  href="/book"
+  image="/images/book.png"
+/>
+
+{/* 03 — THE HEARTH */}
+<Doorway
+  number="03"
+  title="The Hearth"
+  description="Meet the woman who tends the Hearth. Welcome."
+  alt="The Keeper of the Fire seated in a warm interior"
+  href="/hearth"
+  image="/images/keeper.png"
+/>
+
     
+
+  </div>
+
+</section>
 
   </div>
 </section>
 
 
-      {/* 05 — THE PILGRIMAGE */}
 
-      <ExperienceSection
-        id="pilgrimage"
-        title="The Pilgrimage"
-        image="/images/pilgrimage.png"
-        alt="A winding path through the open landscape"
-        lines={pilgrimage}
-        imageWrapperClassName="h-[48vh] min-h-[320px] max-h-[620px] sm:h-[62vh]"
-        imageClassName="object-cover object-center"
-      />
 
-      {/* 06 — THE BOOK OF REMEMBRANCE */}
-
-      <ExperienceSection
-        id="book"
-        title="The Book of Remembrance"
-        image="/images/book.png"
-        alt="An open book resting within the House"
-        lines={book}
-        imageWrapperClassName="h-[48vh] min-h-[320px] max-h-[620px] sm:h-[62vh]"
-        imageClassName="object-cover object-center"
-      />
-
-      {/* 07 — THE HEARTH */}
-
-      <ExperienceSection
-        id="hearth"
-        title="The Keeper of the Fire"
-        image="/images/keeper.png"
-        alt="The Keeper of the Fire seated in the House"
-        lines={hearth}
-        imageWrapperClassName="h-[48vh] min-h-[320px] max-h-[620px] sm:h-[62vh]"
-        imageClassName="object-cover object-center"
-      />
-
-      {/* 08 — BEGIN HERE */}
-
-      <ExperienceSection
-        id="begin-here"
-        title="Begin Here"
-        image="/images/begin-here.png"
-        alt="A quiet sunlit table within the House"
-        lines={beginHere}
-        imageWrapperClassName="h-[48vh] min-h-[320px] max-h-[620px] sm:h-[62vh]"
-        imageClassName="object-cover object-center"
-      />
+  
 
 
 
@@ -328,41 +345,61 @@ const beginHere = c.begin ?? [];
   );
 }
 
+
+
 function Doorway({
   number,
   title,
+  image,
   description,
-  action,
+  alt,
   href,
 }: {
   number: string;
   title: string;
-  description: string;
-  action: string;
+  image: string;
+  description : string;
+  alt: string;
   href: string;
 }) {
   return (
     <Reveal>
       <Link
         href={href}
-        className="group flex min-h-[280px] flex-col items-center justify-center border-b border-[#c6b48a]/50 px-7 py-14 text-center transition-colors duration-700 hover:bg-[#eee9e1] md:border-b-0 md:border-r md:last:border-r-0"
+        className="group relative flex h-full flex-col border-b border-[#b9a783]/50 p-5 transition-colors duration-700 hover:bg-[#eee9e1] md:border-b-0 md:border-r md:last:border-r-0 sm:p-7 lg:p-9"
       >
-        <span className="mb-8 serif text-lg italic text-[#b29a72]">
-          {number}
-        </span>
+        {/* Image */}
+        <div className="relative aspect-[1.45/1] w-full overflow-hidden bg-[#e8e0d4]">
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+          />
 
-        <h3 className="max-w-[260px] serif text-3xl font-normal leading-tight text-[#30271f] sm:text-4xl">
-          {title}
-        </h3>
+          <div className="absolute inset-0 bg-[#30271f]/[0.04] transition-colors duration-700 group-hover:bg-transparent" />
 
-        <p className="mt-5 max-w-[240px] serif text-lg italic leading-relaxed text-[#827568]">
-          {description}
-        </p>
+          <span className="absolute left-4 top-4 text-[9px] tracking-[0.25em] text-white drop-shadow-md">
+            {number}
+          </span>
+        </div>
 
-        <span className="mt-9 border-b border-[#b49a72] pb-2 text-[9px] uppercase tracking-[0.2em] text-[#5d5144] transition-all duration-500 group-hover:border-[#30271f] group-hover:tracking-[0.25em]">
-          {action} →
-        </span>
+        {/* Title and navigation */}
+        <div className="flex flex-1 items-center justify-between gap-4 py-7 sm:py-9">
+          <h3 className="serif max-w-[280px] text-2xl font-normal leading-tight tracking-[-0.025em] text-[#30271f] transition-colors duration-500 group-hover:text-[#987c53] sm:text-3xl lg:text-[32px]">
+            {title}
+          </h3>
+
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#b9a783]/70 text-lg text-[#8d7757] transition-all duration-700 group-hover:translate-x-1 group-hover:border-[#8d7757] group-hover:bg-[#8d7757] group-hover:text-white">
+            →
+          </span>
+        </div>
+
+        <div className="h-px w-full origin-left scale-x-0 bg-[#a58b60] transition-transform duration-700 group-hover:scale-x-100" />
       </Link>
     </Reveal>
   );
 }
+
+
