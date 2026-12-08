@@ -179,7 +179,7 @@ const beginHere = c.begin ?? [];
       <ExperienceSection
         id="threshold"
         title="The Threshold"
-        image="/images/threshold.png"
+        image="/images/hero.jpeg"
         alt="The welcoming, open threshold of the House"
         lines={threshold}
         priority
