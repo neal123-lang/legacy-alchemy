@@ -11,10 +11,10 @@ export default function Page() {
   const title = book[0] ?? "The Book of Remembrance";
   const lines = book.slice(1);
 
-  const authorPattern = /\b(Dr\.?\s*V|Will|SHREYA|BHUMICA|DARIA|GABBIE|NIA|AAILA|NISHA|CHRISTINE|MARCIA|YULIA)\b/gi;
+  const authorPattern = /\b(DR. V.|Will|SHREYA|BHUMICA|DARIA|GABBIE|NIA|AAILA|NISHA|CHRISTINE|MARCIA|YULIA)\b/gi;
 
 const isAuthorName = (text: string) =>
-  /^(|Dr\.?\s*V|Will|SHREYA|BHUMICA|DARIA|GABBIE|NIA|AAILA|NISHA|CHRISTINE|MARCIA|YULIA)$/i.test(
+  /^(|DR. V.|Will|SHREYA|BHUMICA|DARIA|GABBIE|NIA|AAILA|NISHA|CHRISTINE|MARCIA|YULIA)$/i.test(
     text.trim(),
   );
 
@@ -107,7 +107,7 @@ const manuscriptLines = lines.filter(
                     key={index}
                     className={
                       author
-                        ? "border-l border-[#b59b70] pl-5 pt-1 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-[#a58b60] sm:pl-7"
+                        ? "border-l border-[#b59b70] pl-5 pt-1 font-sans text-[18px] font-bold uppercase tracking-[0.28em] text-[#a58b60] sm:pl-7"
                         : "text-[16px] font-normal leading-[1.9] text-[#625c51] sm:leading-[2]"
                     }
                   >
